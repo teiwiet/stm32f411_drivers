@@ -1,6 +1,7 @@
 #ifndef STM32F411_DRIVERS_H 
 #define STM32F411_DRIVERS_H
 
+#include<stdint.h>
 // base address of flash and sram,rom
 #define FLASH                               0x08000000U
 #define ROM                                 0x1fff0000U
@@ -45,14 +46,84 @@
 #define GPIOF_BASEADDR                      (AHB1PERIPH_BASEADDR + 0x1400U)
 #define GPIOG_BASEADDR                      (AHB1PERIPH_BASEADDR + 0x1800U)
 #define GPIOH_BASEADDR                      (AHB1PERIPH_BASEADDR + 0x1C00U)
-#define GPIOI_BASEADDR                      (AHB1PERIPH_BASEADDR + 0x2000U)
-#define GPIOJ_BASEADDR                      (AHB1PERIPH_BASEADDR + 0x2400U)
-#define GPIOK_BASEADDR                      (AHB1PERIPH_BASEADDR + 0x2800U)
 
 #define RCC_BASEADDR                        (AHB1PERIPH_BASEADDR + 0x3800U)
 
 
+typedef struct {
+    volatile uint32_t MODER;                // offset 0x00 
+    volatile uint32_t OTYPER;               // offset 0x04 
+    volatile uint32_t OSPEEDR;              // offset 0x08
+    volatile uint32_t PUPDR;                // offset 0x0C
+    volatile uint32_t IDR;                  // offset 0x10
+    volatile uint32_t ODR;                  // offset 0x14 
+    volatile uint32_t BSRR;                 // offset 0x18
+    volatile uint32_t LCKR;                 // offset 0x1C
+    volatile uint32_t AFR[2];               // offset 0x20 && 0x24
+}GPIO_Regdef_t;
 
+typedef struct{
+    volatile uint32_t CR;                   // offset 0x00
+    volatile uint32_t PLLCFGR;              // offset 0x04
+    volatile uint32_t CFGR;                 // offset 0x08
+    volatile uint32_t CIR;                  // offset 0x0C
+    volatile uint32_t AHB1RSTR;             // offset 0x10
+    volatile uint32_t AHB2RSTR;             // offset 0x14
+    volatile uint32_t AHB3RSTR;             // offset 0x18
+    volatile uint32_t reserved1;            // offset 0x1C
+    volatile uint32_t APB1RSTR;             // offset 0x20
+    volatile uint32_t APB2RSTR;             // offset 0x24
+    volatile uint32_t reserved2[2];         // offset 0x28 && 0x2C
+    volatile uint32_t AHB1ENR;              // offset 0x30
+    volatile uint32_t AHB2ENR;              // offset 0x34
+    volatile uint32_t AHB3ENR;              // offset 0x38
+    volatile uint32_t reserved3;            // offset 0x3C
+    volatile uint32_t APB1ENR;              // offset 0x40
+    volatile uint32_t APB2ENR;              // offset 0x44
+    volatile uint32_t reserved4[2];         // offset 0x48 && 0x4C
+    volatile uint32_t AHB1LPENR;            // offset 0x50
+    volatile uint32_t AHB2LPENR;            // offset 0x54
+    volatile uint32_t AHB3LPENR;            // offset 0x58
+    volatile uint32_t reserved5;            // offset 0x5C
+    volatile uint32_t APB1LPENR;            // offset 0x60
+    volatile uint32_t APB2LPENR;            // offset 0x64
+    volatile uint32_t reserved6[2];         // offset 0x68 && 0x6C
+    volatile uint32_t BDCR;                 // offset 0x70
+    volatile uint32_t CSR;                  // offset 0x70
+    volatile uint32_t reserved7[2];         // offset 0x78 && 0x7C
+    volatile uint32_t SSCGR;                // offset 0x80
+    volatile uint32_t PLLI2SCFGR;           // offset 0x84
+}RCC_Regdef_t;
+
+
+// GPIO signing macro 
+#define GPIOA                               ((GPIO_Regdef_t*)GPIOA_BASEADDR)
+#define GPIOB                               ((GPIO_Regdef_t*)GPIOB_BASEADDR)
+#define GPIOC                               ((GPIO_Regdef_t*)GPIOC_BASEADDR)
+#define GPIOD                               ((GPIO_Regdef_t*)GPIOD_BASEADDR)
+#define GPIOE                               ((GPIO_Regdef_t*)GPIOE_BASEADDR)
+#define GPIOF                               ((GPIO_Regdef_t*)GPIOF_BASEADDR)
+#define GPIOG                               ((GPIO_Regdef_t*)GPIOG_BASEADDR)
+#define GPIOH                               ((GPIO_Regdef_t*)GPIOH_BASEADDR)
+#define GPIOI                               ((GPIO_Regdef_t*)GPIOI_BASEADDR)
+
+#define RCC                                 ((RCC_Regdef_t*)RCC_BASEADDR)
+
+
+// GPIO clock enable macro 
+#define GPIOA_CLK_EN                        (RCC->AHB1ENR |= (1<<0))
+#define GPIOB_CLK_EN                        (RCC->AHB1ENR |= (1<<1))
+#define GPIOC_CLK_EN                        (RCC->AHB1ENR |= (1<<2))
+#define GPIOD_CLK_EN                        (RCC->AHB1ENR |= (1<<3))
+#define GPIOE_CLK_EN                        (RCC->AHB1ENR |= (1<<4))
+#define GPIOF_CLK_EN                        (RCC->AHB1ENR |= (1<<5))
+#define GPIOG_CLK_EN                        (RCC->AHB1ENR |= (1<<6))
+#define GPIOH_CLK_EN                        (RCC->AHB1ENR |= (1<<7))
+
+// I2C clock enable macro 
+#define I2C1_CLK_EN                         (RCC->APB1ENR |= (1<<21))
+#define I2C2_CLK_EN                         (RCC->APB1ENR |= (1<<22))
+#define I2C3_CLK_EN                         (RCC->APB1ENR |= (1<<23))
 
 
 #endif
