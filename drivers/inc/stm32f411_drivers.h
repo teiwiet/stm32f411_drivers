@@ -125,5 +125,25 @@ typedef struct{
 #define I2C2_CLK_EN                         (RCC->APB1ENR |= (1<<22))
 #define I2C3_CLK_EN                         (RCC->APB1ENR |= (1<<23))
 
+// USART & UART clock enable macro 
+#define USART1_CLK_EN                       (RCC->APB2ENR |= (1<<4))
+#define USART2_CLK_EN                       (RCC->APB1ENR |= (1<<17))
+#define USART3_CLK_EN                       (RCC->APB1ENR |= (1<<18))
+#define UART4_CLK_EN                        (RCC->APB1ENR |= (1<<19))
+#define UART5_CLK_EN                        (RCC->APB1ENR |= (1<<20))
+#define USART6_CLK_EN                       (RCC->APB2ENR |= (1<<5))
+
+// SPI clock enbale macro
+#define SPI1_CLK_EN                         (RCC->APB2ENR |= (1<<12))
+#define SPI2_CLK_EN                         (RCC->APB1ENR |= (1<<14))
+#define SPI3_CLK_EN                         (RCC->APB1ENR |= (1<<15))
+#define SPI4_CLK_EN                         (RCC->APB2ENR |= (1<<13))
+#define SPI5_CLK_EN                         (RCC->APB2ENR |= (1<<20))
+#define SPI6_CLK_EN                         (RCC->APB2ENR |= (1<<21))
+
+
+
+
+
 
 #endif
